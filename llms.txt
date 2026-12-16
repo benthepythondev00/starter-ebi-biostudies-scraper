@@ -1,0 +1,42 @@
+# EBI Biostudies Scraper Starter
+
+> Zero-dependency Python and Node.js CLI starter for the EBI Biostudies Scraper Apify Actor. Searches EMBL-EBI BioStudies and returns one JSON row per record with accession, title, type, authors, release date, views, file and link counts, cleaned content snippet and study URL.
+
+## Quick facts
+
+- Product: https://apify.com/benthepythondev/ebi-biostudies-scraper
+- Endpoint: POST https://api.apify.com/v2/acts/benthepythondev~ebi-biostudies-scraper/run-sync-get-dataset-items
+- Auth: Authorization: Bearer $APIFY_TOKEN (free token at https://console.apify.com/settings/integrations)
+- Price: Free $0.0025 per result ($2.50 per 1,000 results); Bronze $0.00225 ($2.25); Silver $0.002125 ($2.125); Gold $0.002 ($2.00); Actor Start $0.00005 on Free at 512 MB
+- Limits: query is a BioStudies search expression or accession; maxResults 1-1000 (default 3 in the Actor, 10 in the starter); memory minimum 512 MB
+- Source: public EMBL-EBI BioStudies search API at https://www.ebi.ac.uk/biostudies/api/v1/search, no EMBL-EBI key needed
+- Derived fields: study_url, release_year, has_files, has_links, content_chars, records_returned, total_views, oldest_release_year, newest_release_year
+
+## Files
+
+- python/fetch_biostudies.py: Python 3.9+ CLI, zero dependencies
+- node/fetch_biostudies.mjs: Node.js 18+ CLI, zero dependencies
+- examples/sample-input.json: sample input
+- examples/sample-output.json: three real rows from Actor run HQAfCB2nQODhacs15 on 2026-12-16
+- skills/ebi-biostudies-scraper-starter/SKILL.md: Agent Skill for coding assistants
+- tests/test_starter.py: unit tests
+
+## Example input
+
+{"query":"cancer","maxResults":3}
+
+## Output fields
+
+title, type, views, accession, files, links, author, content, ispublic, release_date, source, scraped_at. The starter adds study_url, release_year, has_files, has_links, content_chars, records_returned, total_views, oldest_release_year and newest_release_year.
+
+## Example command
+
+python3 python/fetch_biostudies.py --query cancer --max-results 10 --csv studies.csv
+
+## Cost rule
+
+Worst-case Free-plan cap is ceil(memory_mb / 1024) * 0.00005 + maxResults * 0.0025. Three results at 512 MB cap at $0.00755; ten cap at $0.02505. The CLI sends maxTotalChargeUsd and memory=512 by default. Use --dry-run to inspect the exact request and cap first.
+
+## Source and license
+
+Data comes from EMBL-EBI BioStudies at https://www.ebi.ac.uk/biostudies/ under the EMBL-EBI Terms of Use at https://www.ebi.ac.uk/about/terms-of-use/. This starter is MIT-licensed and is not an official EMBL-EBI product.

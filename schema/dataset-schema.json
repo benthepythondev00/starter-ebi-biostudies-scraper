@@ -1,0 +1,77 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Result results",
+      "transformation": {
+        "fields": [
+          "title",
+          "type",
+          "views",
+          "accession",
+          "files",
+          "links",
+          "author",
+          "content",
+          "ispublic",
+          "release_date",
+          "source",
+          "scraped_at"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "type": {
+            "label": "Type",
+            "format": "text"
+          },
+          "views": {
+            "label": "Views",
+            "format": "number"
+          },
+          "accession": {
+            "label": "Accession",
+            "format": "text"
+          },
+          "files": {
+            "label": "Files",
+            "format": "text"
+          },
+          "links": {
+            "label": "Links",
+            "format": "text"
+          },
+          "author": {
+            "label": "Author",
+            "format": "text"
+          },
+          "content": {
+            "label": "Content",
+            "format": "text"
+          },
+          "ispublic": {
+            "label": "Ispublic",
+            "format": "text"
+          },
+          "release_date": {
+            "label": "Release Date",
+            "format": "date"
+          },
+          "source": {
+            "label": "Source",
+            "format": "text"
+          },
+          "scraped_at": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    }
+  }
+}

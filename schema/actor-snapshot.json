@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "id": "quUeqtage28y2UAgx",
+    "fullName": "benthepythondev/ebi-biostudies-scraper",
+    "title": "EBI Biostudies Scraper",
+    "url": "https://apify.com/benthepythondev/ebi-biostudies-scraper"
+  },
+  "pricing": {
+    "apify-actor-start": {
+      "FREE": 5e-05,
+      "BRONZE": 4.5e-05,
+      "SILVER": 4.25e-05,
+      "GOLD": 4e-05
+    },
+    "apify-default-dataset-item": {
+      "FREE": 0.0025,
+      "BRONZE": 0.00225,
+      "SILVER": 0.002125,
+      "GOLD": 0.002
+    }
+  },
+  "sampleRun": {
+    "runId": "HQAfCB2nQODhacs15",
+    "datasetId": "t4iwuyviRn9wULg4N",
+    "buildNumber": "1.0.1",
+    "startedAt": "2026-12-16T21:59:27.916Z",
+    "status": "SUCCEEDED",
+    "input": {
+      "query": "cancer",
+      "maxResults": 3
+    },
+    "rowCount": 3
+  },
+  "verifiedAt": "2026-12-16"
+}
